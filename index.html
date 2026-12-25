@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rang Fest 2027</title>
+    <style>
+      :root {
+        --bg: #fff;
+        --text: #1d1640;
+        --band: #3b2a98;
+        --accent: #ffc83d;
+        --line: #d9d5ee;
+        --error: #b3261e;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15112b;
+          --text: #f1efff;
+          --line: #3b3560;
+          --error: #ffb4ab;
+          color-scheme: dark;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+        background: var(--bg);
+        color: var(--text);
+      }
+      header {
+        background: var(--band);
+        color: #fff;
+        padding: 48px 20px;
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      main {
+        padding: 0 20px 48px;
+      }
+      h1 {
+        font-size: clamp(3rem, 16vw, 6rem);
+        line-height: 1;
+        margin: 0 0 16px;
+        color: var(--accent);
+      }
+      h2 {
+        margin-top: 40px;
+      }
+      a.button,
+      button {
+        display: inline-block;
+        background: var(--accent);
+        color: #1d1640;
+        border: 0;
+        border-radius: 6px;
+        padding: 12px 20px;
+        font: inherit;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        white-space: nowrap;
+        padding-right: 16px;
+      }
+      label {
+        display: block;
+        margin-top: 16px;
+        font-weight: 600;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 12px;
+        margin-top: 4px;
+        font: inherit;
+        color: var(--text);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      button {
+        width: 100%;
+        margin-top: 24px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      #message {
+        font-weight: 600;
+      }
+      #message.error {
+        color: var(--error);
+      }
+
+      /* New look */
+      html {
+        scroll-behavior: smooth;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        padding: 12px;
+        background: #1d1640;
+      }
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      header {
+        background: linear-gradient(135deg, #3b2a98, #a3227a 60%, #e2543f);
+        text-align: center;
+        padding: 64px 20px;
+      }
+      h1 {
+        text-shadow: 4px 4px 0 #1d1640;
+      }
+      .tagline {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin: 0;
+      }
+      .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .countdown div {
+        background: #1d1640;
+        border-radius: 12px;
+        padding: 12px;
+        min-width: 80px;
+      }
+      .countdown span {
+        display: block;
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      h2 {
+        font-size: 2rem;
+        scroll-margin-top: 56px;
+      }
+      .days {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .day {
+        flex: 1 1 260px;
+        border: 2px solid var(--line);
+        border-top: 8px solid var(--accent);
+        border-radius: 12px;
+        padding: 0 16px 8px;
+      }
+      tr:last-child th,
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      form {
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        padding: 8px 20px;
+      }
+      a.button,
+      button {
+        border-radius: 999px;
+        transition: transform 0.2s;
+      }
+      a.button:hover,
+      button:hover {
+        transform: translateY(-3px);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="#schedule">Schedule</a>
+      <a href="#venue">Venue</a>
+      <a href="#register">Register</a>
+    </nav>
+
+    <header>
+      <div class="wrap">
+        <h1>Rang Fest</h1>
+        <p class="tagline">Two days to code, dance, play and sing.</p>
+        <p>12–13 February 2027<br />Main Auditorium, RR Groups of institutions, Lucknow</p>
+        <div class="countdown">
+          <div><span id="days">0</span>days</div>
+          <div><span id="hours">0</span>hours</div>
+          <div><span id="minutes">0</span>minutes</div>
+        </div>
+        <a class="button" href="#register">Register now</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <h2 id="schedule">Schedule</h2>
+      <div class="days">
+        <div class="day">
+          <h3>Friday, 12 February</h3>
+          <table>
+            <tr>
+              <th>10:00 AM</th>
+              <td>Opening ceremony</td>
+            </tr>
+            <tr>
+              <th>11:30 AM</th>
+              <td>Coding contest</td>
+            </tr>
+            <tr>
+              <th>4:00 PM</th>
+              <td>Dance competition</td>
+            </tr>
+          </table>
+        </div>
+        <div class="day">
+          <h3>Saturday, 13 February</h3>
+          <table>
+            <tr>
+              <th>10:00 AM</th>
+              <td>Gaming tournament</td>
+            </tr>
+            <tr>
+              <th>2:00 PM</th>
+              <td>Open mic</td>
+            </tr>
+            <tr>
+              <th>6:00 PM</th>
+              <td>Music night</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <h2 id="venue">Venue</h2>
+      <p>Main Auditorium, RR Groups of institutions, Lucknow.<br />Carry your college ID.</p>
+
+      <h2 id="register">Register</h2>
+      <p>Fill the details according to your college ID.</p>
+      <form id="form" novalidate>
+        <label for="name">Full name</label>
+        <input id="name" autocomplete="name" required />
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required />
+        <label for="phone">Mobile number (10 digits)</label>
+        <input
+          id="phone"
+          type="tel"
+          inputmode="numeric"
+          pattern="[0-9]{10}"
+          required
+        />
+        <label for="event">Event</label>
+        <select id="event" required>
+          <option value="">Choose an event</option>
+          <option>Coding contest</option>
+          <option>Dance competition</option>
+          <option>Gaming tournament</option>
+          <option>Open mic</option>
+        </select>
+        <button type="submit">Register</button>
+        <p id="message" role="status"></p>
+      </form>
+    </main>
+
+    <script>
+      const form = document.getElementById("form");
+      const message = document.getElementById("message");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault(); // stop the page from reloading
+
+        const name = document.getElementById("name").value.trim();
+
+        // checkValidity() checks the required, email and pattern rules
+        if (name === "" || !form.checkValidity()) {
+          message.className = "error";
+          message.textContent =
+            "Fill in every field, with a valid email and a 10-digit number.";
+          return;
+        }
+
+        const eventName = document.getElementById("event").value;
+        message.className = "";
+        message.textContent =
+          "Thanks, " +
+          name +
+          ". Demo registration complete for " +
+          eventName +
+          ".";
+        form.reset();
+      });
+
+      // Countdown to the opening ceremony
+      const start = new Date("2027-02-12T10:00:00+05:30");
+
+      function updateCountdown() {
+        const left = Math.max(0, start - new Date()); // milliseconds
+        const totalMinutes = Math.floor(left / 60000);
+        document.getElementById("days").textContent = Math.floor(
+          totalMinutes / 1440,
+        );
+        document.getElementById("hours").textContent =
+          Math.floor(totalMinutes / 60) % 24;
+        document.getElementById("minutes").textContent = totalMinutes % 60;
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    </script>
+  </body>
+</html>
